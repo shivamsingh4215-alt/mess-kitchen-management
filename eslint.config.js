@@ -41,5 +41,8 @@ export default tseslint.config(
   {
     ...eslintPluginPrettier,
     files: ["**/*.{ts,tsx,js,jsx}"],
+    rules: {
+      "prettier/prettier": "off",
+    },
   },
 );

@@ -2,15 +2,14 @@ import { getApp, getApps, initializeApp } from "firebase/app";
 import { browserLocalPersistence, browserSessionPersistence, confirmPasswordReset, connectAuthEmulator, createUserWithEmailAndPassword, getAuth, getRedirectResult, GoogleAuthProvider, inMemoryPersistence, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, updateProfile, verifyPasswordResetCode, } from "firebase/auth";
 import { collection, connectFirestoreEmulator, doc, getDoc, getDocFromServer, getFirestore, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, query, serverTimestamp, setDoc, updateDoc, where, } from "firebase/firestore";
 import firebaseConfig from "../../../firebase-applet-config.json";
-export var OperationType;
-(function (OperationType) {
-    OperationType["CREATE"] = "create";
-    OperationType["UPDATE"] = "update";
-    OperationType["DELETE"] = "delete";
-    OperationType["LIST"] = "list";
-    OperationType["GET"] = "get";
-    OperationType["WRITE"] = "write";
-})(OperationType || (OperationType = {}));
+export const OperationType = Object.freeze({
+    CREATE: "create",
+    UPDATE: "update",
+    DELETE: "delete",
+    LIST: "list",
+    GET: "get",
+    WRITE: "write",
+});
 let cachedApp = null;
 let cachedDb = null;
 let cachedAuth = null;

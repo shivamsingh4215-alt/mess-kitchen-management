@@ -14,6 +14,6 @@ export default defineConfig({
     pool: "threads",
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
 });
