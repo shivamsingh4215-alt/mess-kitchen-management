@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0718668900",
-  "appId": "1:324678397085:web:b5b410a460bb96555b7874",
-  "apiKey": "AIzaSyCWGXxzxmwMenGGODrA5Fpyqe7OZt4c_zo",
-  "authDomain": "gen-lang-client-0718668900.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a",
-  "storageBucket": "gen-lang-client-0718668900.firebasestorage.app",
-  "messagingSenderId": "324678397085",
-  "measurementId": "",
-  "oAuthClientId": "324678397085-ji8nn32am1d3rt9s6ndsq2s51t8qmnle.apps.googleusercontent.com",
+  "projectId": "mess-kitchen-management",
+  "appId": "1:561152254363:web:f59f2d5ec324724b18413e",
+  "apiKey": "AIzaSyBdM0quZvL28-zITUecdNqTcPNqF_NkMcw",
+  "authDomain": "mess-kitchen-management.firebaseapp.com",
+  "storageBucket": "mess-kitchen-management.firebasestorage.app",
+  "messagingSenderId": "561152254363",
+  "measurementId": "G-MBM4XPSLL5",
+  "firestoreDatabaseId": "(default)",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
