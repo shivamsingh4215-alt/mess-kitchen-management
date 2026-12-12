@@ -51,7 +51,7 @@ To test/build: `npm test`, `npm run build`. The original deployment configuratio
 
 - **Full-Stack Runtime**: TanStack Start + React 19 + Nitro server (`src/Backend/server.js`) serving both SSR/SPA routes and `/api/*` backend endpoints (`/api/health`, `/api/gemini/*`, `/api/payments/*`)
 - **UI & Styling**: Strict TypeScript + Tailwind CSS v4 + Radix UI + Lucide + Recharts + Three.js (`kitchen-3d`)
-- **Authentication & Database**: Firebase Authentication (Google OAuth + Email/Password + Email Verification + Password Reset) and Cloud Firestore (`ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a`) with multi-tenant `workspaces/{workspaceId}` security rules (`firestore.rules`) and composite indexes (`firestore.indexes.json`)
+- **Authentication & Database**: Firebase Authentication (Google OAuth + Email/Password + Email Verification + Password Reset) and Cloud Firestore (`mess-kitchen-management` / `(default)`) with multi-tenant `workspaces/{workspaceId}` security rules (`firestore.rules`) and composite indexes (`firestore.indexes.json`)
 - **Payments (Test Mode Only)**: Server-authoritative `/api/payments/*` (`create-order`, `verify-signature`, `order-status`, `webhook`) with HMAC-SHA256 stateless `orderToken` support for multi-instance serverless deployments
 - **AI & Weather (Free Tier Only)**:
   - Server-side `/api/gemini/*` endpoints calling Gemini (`gemini-4-hydrogen`, `gemini-3.1-flash-lite`) with `GEMINI_API_KEY` kept strictly on the server

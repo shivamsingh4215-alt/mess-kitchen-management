@@ -3,10 +3,10 @@
   "appId": "1:561152254363:web:f59f2d5ec324724b18413e",
   "apiKey": "AIzaSyBdM0quZvL28-zITUecdNqTcPNqF_NkMcw",
   "authDomain": "mess-kitchen-management.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
   "storageBucket": "mess-kitchen-management.firebasestorage.app",
   "messagingSenderId": "561152254363",
   "measurementId": "G-MBM4XPSLL5",
-  "firestoreDatabaseId": "(default)",
   "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }

@@ -29,7 +29,7 @@ export function PublicSiteShell({ children }) {
             <BrandLogo />
           </Link>
 
-          <nav aria-label="Primary public navigation" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary public navigation" className="hidden items-center gap-1 lg:flex">
             {PUBLIC_NAV_LINKS.map((item) => {
             const active = isActive(item.to);
             return (<Link key={item.to} to={item.to} aria-current={active ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${active
@@ -43,7 +43,7 @@ export function PublicSiteShell({ children }) {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <ThemeToggle />
             <PWAInstallButton />
             <Button asChild variant="ghost" className="min-h-[44px] rounded-xl px-4 text-sm font-semibold text-foreground hover:bg-muted">
@@ -56,7 +56,7 @@ export function PublicSiteShell({ children }) {
             </Button>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <Button type="button" variant="outline" size="icon" className="min-h-[44px] min-w-[44px] rounded-xl border-border bg-card" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu">
               <Menu className="size-5 text-foreground"/>

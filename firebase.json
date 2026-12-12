@@ -1,6 +1,6 @@
 {
   "firestore": {
-    "database": "ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a",
+    "database": "(default)",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },

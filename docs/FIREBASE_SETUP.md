@@ -2,9 +2,9 @@
 
 ## Project Identifiers (`firebase-applet-config.json`)
 
-- **Project ID**: `gen-lang-client-0718668900`
-- **Named Firestore Database ID**: `ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a`
-- **Auth Domain**: `gen-lang-client-0718668900.firebaseapp.com`
+- **Project ID**: `mess-kitchen-management` (must match `firebase-applet-config.json` and `.firebaserc`)
+- **Firestore Database ID**: `(default)` (must match `firebase-applet-config.json` and `firebase.json`)
+- **Auth Domain**: `mess-kitchen-management.firebaseapp.com`
 
 ---
 
@@ -21,7 +21,7 @@ To deploy rules or indexes with Firebase CLI:
 
 ```bash
 npx firebase-tools login
-npx firebase-tools deploy --only firestore:rules,firestore:indexes --project gen-lang-client-0718668900
+npx firebase-tools deploy --only firestore:rules,firestore:indexes --project mess-kitchen-management
 ```
 
 ---
@@ -30,7 +30,9 @@ npx firebase-tools deploy --only firestore:rules,firestore:indexes --project gen
 
 In **Firebase Console -> Authentication -> Settings -> Authorized domains**:
 - `localhost` is allowlisted for local development (`http://localhost:3000`).
-- Every live deployment domain (such as `<project>.vercel.app` or a custom campus domain) must be listed in Authorized Domains for Google Popup/Redirect sign-in to succeed.
+- Add `mess-kitchen-management.vercel.app` for the production site and add any custom domain or Vercel preview hostname that needs Google sign-in.
+- Under **Authentication -> Sign-in method**, enable **Email/Password** and **Google**. Set the Google support email when prompted.
+   - Confirm these settings in the same `mess-kitchen-management` Firebase project used by `firebase-applet-config.json`.
 
 ---
 

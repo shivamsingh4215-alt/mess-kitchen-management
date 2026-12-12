@@ -1,6 +1,6 @@
 # SmartMess FoodFlow — Production Operations Runbook
 
-> **Scope**: Multi-tenant campus hostel mess platform on Firebase Auth, Cloud Firestore (`ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a`), TanStack Start / Vite, and Razorpay UPI Checkout.
+> **Scope**: Multi-tenant campus hostel mess platform on Firebase Auth, Cloud Firestore (`mess-kitchen-management` / `(default)`), TanStack Start / Vite, and Razorpay UPI Checkout.
 
 ---
 
@@ -8,11 +8,11 @@
 
 1. **Automated Daily Export Schedule (Cloud Scheduler + GCS)**:
    - Configure a regional Cloud Storage bucket (e.g. `gs://foodflow-firestore-backups-in`) in `asia-south1` (Mumbai) with 30-day retention lock and Object Versioning enabled.
-   - Run daily exports for database `ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a`:
+   - Run daily exports for database `(default)`:
      ```bash
      gcloud firestore exports gs://foodflow-firestore-backups-in/$(date +%F) \
-       --database="ai-studio-smartmesskitchen-97c84652-339d-4845-acae-a46a0255340a" \
-       --project="gen-lang-client-0718668900"
+       --database="(default)" \
+       --project="mess-kitchen-management"
      ```
    - Enable Point-in-Time Recovery (PITR) on the Firestore database for 7-day minute-level restore granularity.
 
