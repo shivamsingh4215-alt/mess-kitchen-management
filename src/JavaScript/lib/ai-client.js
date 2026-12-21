@@ -35,6 +35,7 @@ export function getIstDateKey(now = new Date()) {
         day: "2-digit",
     }).format(now);
 }
+// Privacy note: values returned here are safe to include in the mess summary sent to AI.
 /** Strips any accidental emails or Indian phone numbers from strings before AI serialization. */
 export function stripPiiText(raw) {
     return raw
