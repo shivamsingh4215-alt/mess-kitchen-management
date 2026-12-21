@@ -23,7 +23,7 @@ function blobToBase64(blob) {
 function normalizeAudioMimeType(rawType) {
     const lower = rawType.toLowerCase();
     if (lower.includes("wav"))
-        return "audio/wav";
+        return "audio/wav"
     if (lower.includes("mp3"))
         return "audio/mp3";
     if (lower.includes("mpeg"))
