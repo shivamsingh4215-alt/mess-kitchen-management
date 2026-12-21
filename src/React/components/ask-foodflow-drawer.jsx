@@ -88,6 +88,7 @@ export function AskFoodFlowDrawer({ open, onOpenChange, messSummary, }) {
         if (!prompt || chatLoading)
             return;
         setChatNotice(null);
+        // Snapshot history before appending the current prompt so the API doesn't receive it twice.
         const priorHistory = chatHistory.map((h) => ({ role: h.role, text: h.text }));
         setChatHistory((prev) => [...prev, { role: "user", text: prompt }]);
         if (!overridePrompt)
