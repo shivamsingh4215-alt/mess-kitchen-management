@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./ui/sheet.jsx";
 import { debounceCallback, getAiBearerToken, recordAiUsageEvent, requestAskFoodFlowChat, } from "../../JavaScript/lib/ai-client.js";
 import { saveVoiceLogRecord, subscribeToMyVoiceLogs } from "../../JavaScript/lib/firebase.js";
 function blobToBase64(blob) {
+    // Base64 is used by the transcription API, so only the payload portion is sent.
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -20,7 +21,7 @@ function blobToBase64(blob) {
         reader.readAsDataURL(blob);
     });
   }
-  // it is a 
+
 function normalizeAudioMimeType(rawType) {
     const lower = rawType.toLowerCase();
     if (lower.includes("wav"))
