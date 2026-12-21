@@ -47,7 +47,7 @@ service cloud.firestore {
     function workspaceDocPath(wsId) {
       return /databases/$(database)/documents/workspaces/$(wsId);
     }
-
+  
     function memberDocPath(wsId, uid) {
       return /databases/$(database)/documents/workspaces/$(wsId)/members/$(uid);
     }
@@ -59,7 +59,7 @@ service cloud.firestore {
     }
 
     function workspaceRole(wsId) {
-      return get(memberDocPath(wsId, request.auth.uid)).data.role
+      return get(memberDocPath(wsId, request.auth.uid)).data.role;
     }
 
     function isWsAdmin(wsId) {
