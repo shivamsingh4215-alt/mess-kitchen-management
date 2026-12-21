@@ -91,6 +91,7 @@ export function buildSanitizedMessSummary(params) {
     const activeStudentsCount = rows.filter((r) => typeof r.student_code === "string" && rowText(r, "status") === "Active").length;
     const attendanceRows = rows.filter((r) => typeof r.student_code === "string" && typeof r.served_at === "string");
     const actualRows = rows.filter((r) => typeof r.service_date === "string" && r.served_quantity !== undefined);
+    // Individual attendance records are the fallback when no service-level counts exist.
     const pastAttendanceAvg = actualRows.length
         ? Math.round(actualRows.reduce((s, r) => s + rowNumber(r, "served_quantity"), 0) / actualRows.length)
         : attendanceRows.length;
