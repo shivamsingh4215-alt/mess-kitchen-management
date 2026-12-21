@@ -8,7 +8,6 @@ import { Input } from "./ui/input.jsx";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./ui/sheet.jsx";
 import { debounceCallback, getAiBearerToken, recordAiUsageEvent, requestAskFoodFlowChat, } from "../../JavaScript/lib/ai-client.js";
 import { saveVoiceLogRecord, subscribeToMyVoiceLogs } from "../../JavaScript/lib/firebase.js";
-// Convert a Blob to a Base64 string (without the data URL prefix)
 function blobToBase64(blob) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -20,8 +19,7 @@ function blobToBase64(blob) {
         reader.onerror = () => reject(new Error("Could not read audio data."));
         reader.readAsDataURL(blob);
     });
-}
-// this is a workaround for the fact that some browsers (e.g. Safari) report non-standard MIME types for audio files
+  }
 function normalizeAudioMimeType(rawType) {
     const lower = rawType.toLowerCase();
     if (lower.includes("wav"))
