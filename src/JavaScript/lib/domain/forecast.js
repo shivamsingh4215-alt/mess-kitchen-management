@@ -53,6 +53,7 @@ export function forecastDemand(input) {
     });
     const overall = mean(history.map((h) => h.normal));
     const recentWeekdayMix = mean(recent.map((h) => weekdayRatio(h.date)));
+    // Remove the recent weekday mix here so the target weekday factor is applied only once below.
     const base = vSum / wSum / (recentWeekdayMix || 1);
     function weekdayRatio(date) {
         const wd = weekdayOf(date);
