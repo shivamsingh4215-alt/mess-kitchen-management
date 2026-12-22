@@ -329,6 +329,7 @@ export async function handleGeminiApiRequest(request) {
                 return jsonResponse({ error: "Invalid chat request.", issues: parsed.error.flatten() }, 400);
             }
             const { model, persona, message, history, messSummary } = parsed.data;
+            // Prior turns affect the reply, so only context-free chats can reuse a cached response.
             const cacheKey = history.length === 0
                 ? `chat:${model}:${persona}:${message}:${JSON.stringify(messSummary ?? {})}`
                 : null;
