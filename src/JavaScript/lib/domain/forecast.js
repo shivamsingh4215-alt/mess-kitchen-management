@@ -7,6 +7,7 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const weekdayOf = (key) => new Date(`${key}T00:00:00Z`).getUTCDay();
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 export function calendarFactorFor(date, calendar = []) {
+    // Overlapping event impacts compound, with each individual multiplier capped at 3.
     return calendar
         .filter((e) => e.start <= date && date <= e.end)
         .reduce((f, e) => f * clamp(e.impactFactor, 0, 3), 1);
