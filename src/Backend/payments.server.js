@@ -527,6 +527,7 @@ export async function handlePaymentsApiRequest(request) {
             return jsonResponse({ error: "orderId, paymentId, and signature are required." }, 400);
         }
         let order = ordersById.get(orderId);
+        // Recover a missing local order only from a token whose server-generated HMAC validates.
         if (!order && typeof body["orderToken"] === "string" && body["orderToken"].trim()) {
             const rehydrated = verifyPaymentOrderToken(body["orderToken"], cfg.keySecret);
             if (rehydrated && rehydrated.orderId === orderId) {
