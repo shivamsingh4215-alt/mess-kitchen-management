@@ -48,6 +48,7 @@ function getServerCached(key) {
 }
 function setServerCached(key, payload) {
     if (serverResponseCache.size >= MAX_CACHE_ENTRIES) {
+        // Map iteration preserves insertion order, so this removes the earliest cached entry.
         const oldestKey = serverResponseCache.keys().next().value;
         if (oldestKey)
             serverResponseCache.delete(oldestKey);
@@ -288,6 +289,7 @@ export async function handleGeminiApiRequest(request) {
         }, 413);
     }
     const rawText = await request.text();
+    // Measure the actual body as well, since Content-Length may be absent or inaccurate.
     if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
         return jsonResponse({
             code: "PAYLOAD_TOO_LARGE",
