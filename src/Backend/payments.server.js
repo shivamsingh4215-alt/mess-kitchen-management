@@ -355,6 +355,7 @@ export async function handlePaymentsApiRequest(request) {
         }
         const authInvoice = invoiceLookup.invoice;
         const alreadyCapturedInStore = getCapturedPaiseForInvoice(workspaceId, invoiceId);
+        // Derive the charge from the authorized invoice and captured payments, not the client amount.
         const effectivePaidPaise = Math.max(authInvoice.paidPaise, alreadyCapturedInStore);
         const derivedAmountPaise = Math.max(0, authInvoice.totalPayablePaise - effectivePaidPaise);
         if (authInvoice.status === "paid" || derivedAmountPaise < 100) {
@@ -382,6 +383,7 @@ export async function handlePaymentsApiRequest(request) {
         if (!studentCode || !studentName) {
             return jsonResponse({ error: "Authorized invoice is missing student details." }, 400);
         }
+        // Scope idempotency to the authenticated payer so separate users cannot collide on a key.
         const rawIdempotencyKey = String(body["idempotencyKey"] ?? "").trim() ||
             `${workspaceId}:${invoiceId}:${derivedAmountPaise}`;
         const scopedIdempotencyKey = `${auth.user.uid}:${rawIdempotencyKey}`;
@@ -615,6 +617,7 @@ export async function handlePaymentsApiRequest(request) {
         if (Buffer.byteLength(rawBody, "utf8") > MAX_PAYMENT_BODY_BYTES) {
             return jsonResponse({ error: "Webhook payload exceeds maximum allowed size." }, 413);
         }
+        // Verify before parsing so signature validation uses the original webhook payload.
         const signatureHeader = request.headers.get("x-razorpay-signature")?.trim() ?? "";
         if (!signatureHeader || !verifyWebhookSignature(rawBody, signatureHeader, cfg.webhookSecret)) {
             return jsonResponse({ error: "Invalid webhook signature." }, 401);
